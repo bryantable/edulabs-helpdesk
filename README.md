@@ -70,7 +70,7 @@ Abre un ticket, escribe una pregunta al asistente y recibe una sugerencia de Gem
 
 ### Chat
 
-El solicitante inicia una conversación y Gemini responde automáticamente a cada mensaje. Al unirse un agente, los mensajes se comparten vía Realtime y Gemini también muestra sugerencias privadas opcionales para ese agente. No se inventan horarios de atención si no están configurados.
+El solicitante inicia una conversación y Gemini responde automáticamente a cada mensaje, incluso cuando hay un agente conectado. El equipo humano atiende de lunes a viernes, de 8:00 a. m. a 5:00 p. m. (America/Bogota, UTC-5); Gemini sigue disponible fuera de ese horario. Al unirse un agente, los mensajes se comparten vía Realtime y Gemini también muestra sugerencias privadas opcionales para ese agente.
 
 ## Validación local
 
