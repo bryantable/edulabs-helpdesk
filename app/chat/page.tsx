@@ -79,7 +79,7 @@ export default function ChatPage() {
     setText("");
     try {
       await sendMessage(activeSelectedId, sender, message);
-      if (sender === "usuario" && !selected.agentJoined) {
+      if (sender === "usuario") {
         const result = await requestAi<{ reply: string }>({ action: "chat", message });
         await sendMessage(activeSelectedId, "ia", result.reply);
       }
@@ -100,17 +100,9 @@ export default function ChatPage() {
 
   const leave = async () => {
     if (!selected) return;
-    const latestMessage = visibleMessages.at(-1);
     setChatError("");
     try {
       await leaveConversation(selected.id);
-      if (latestMessage?.sender === "usuario") {
-        const result = await requestAi<{ reply: string }>({
-          action: "chat",
-          message: latestMessage.text,
-        });
-        await sendMessage(selected.id, "ia", result.reply);
-      }
     } catch (cause) {
       setChatError(cause instanceof Error ? cause.message : "No se pudo devolver el chat a la IA.");
     }
@@ -164,6 +156,7 @@ export default function ChatPage() {
               {role === "agente" && selected.agentJoined && selected.status === "activa" && (
                 <aside className="ai-suggestion">
                   <strong><Bot size={15} /> Sugerencia privada de Gemini</strong>
+                  <small>Gemini también responde automáticamente al solicitante. Esta sugerencia es opcional para el agente.</small>
                   <p>{suggestion || suggestionError || "Analizando el último mensaje del solicitante..."}</p>
                   {suggestion && <button onClick={() => setText(suggestion)}>Usar sugerencia</button>}
                 </aside>

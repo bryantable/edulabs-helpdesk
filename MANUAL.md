@@ -30,10 +30,10 @@ En la creación, analiza la descripción del problema. En el detalle, escribe un
 ## 6. Chat
 
 1. Como solicitante, pulsa **Iniciar conversación** y describe el motivo.
-2. Gemini responde automáticamente mientras no se haya unido un agente.
+2. Gemini responde automáticamente a los mensajes del solicitante.
 3. El agente abre la conversación desde su bandeja y pulsa **Unirme a la conversación**.
-4. Gemini genera sugerencias privadas para el agente; puede insertarlas en el mensaje y revisarlas antes de enviar.
-5. Si el agente deja la atención, pulsa **Devolver a la IA**. Gemini retoma las respuestas automáticas y responde de inmediato si quedó un mensaje del solicitante pendiente.
+4. Gemini sigue respondiendo al solicitante y, además, genera sugerencias privadas opcionales para el agente. El agente puede insertarlas en su mensaje, revisarlas y decidir si las envía.
+5. Si el agente deja la atención, pulsa **Devolver a la IA** para indicar que ya no está atendiendo; las respuestas automáticas siguen activas.
 6. El agente cierra la conversación al terminar. El historial permanece guardado en Supabase.
 
 ## Preguntas frecuentes
