@@ -7,7 +7,7 @@ Help Desk para Edu Labs con autenticación por Supabase, tickets con trazabilida
 - Registro e inicio de sesión con roles `solicitante` y `agente`.
 - Tickets e historial persistidos en Supabase; las reglas de RLS limitan la lectura y escritura por rol.
 - Gemini para clasificar tickets y mostrar resumen, motivo de prioridad, pasos sugeridos y una respuesta inicial; también responde en el chat y ofrece sugerencias privadas al agente. Las solicitudes ajenas al soporte se identifican y derivan sin dar consejos especializados. La clave de Gemini solo se usa en el servidor.
-- Conversaciones compartidas mediante Supabase Realtime; la IA responde si no se ha unido un agente y ofrece sugerencias privadas al agente cuando está atendiendo.
+- Conversaciones compartidas mediante Supabase Realtime; la IA responde automáticamente cuando no hay un agente atendiendo y ofrece sugerencias privadas mientras el agente está unido. El agente puede devolver la conversación a la IA.
 - La aplicación no usa `localStorage` como fuente de datos.
 
 ## Requisitos
@@ -70,7 +70,7 @@ Abre un ticket, escribe una pregunta al asistente y recibe una sugerencia de Gem
 
 ### Chat
 
-El solicitante inicia una conversación; Gemini responde mientras no haya agente. Al unirse un agente, los mensajes se comparten vía Realtime y Gemini muestra sugerencias privadas para ese agente.
+El solicitante inicia una conversación; Gemini responde mientras no haya agente. Al unirse un agente, los mensajes se comparten vía Realtime y Gemini muestra sugerencias privadas para ese agente. Si el agente deja la atención con **Devolver a la IA**, Gemini retoma las respuestas automáticas y responde de inmediato si quedó un mensaje del solicitante pendiente.
 
 ## Validación local
 

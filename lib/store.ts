@@ -304,6 +304,17 @@ export function useConversations() {
     await load();
   };
 
+  const leaveConversation = async (conversationId: string) => {
+    if (!client) throw new Error(databaseSetupMessage);
+    const { error: updateError } = await client
+      .from("conversations")
+      .update({ agent_joined: false })
+      .eq("id", conversationId)
+      .eq("status", "activa");
+    if (updateError) throw updateError;
+    await load();
+  };
+
   const closeConversation = async (conversationId: string) => {
     if (!client) throw new Error(databaseSetupMessage);
     const { error: updateError } = await client
@@ -322,6 +333,7 @@ export function useConversations() {
     startConversation,
     sendMessage,
     joinConversation,
+    leaveConversation,
     closeConversation,
   };
 }

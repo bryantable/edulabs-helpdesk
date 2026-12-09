@@ -16,6 +16,7 @@ export default function ChatPage() {
     startConversation,
     sendMessage,
     joinConversation,
+    leaveConversation,
     closeConversation,
   } = useConversations();
   const [selectedId, setSelectedId] = useState("");
@@ -97,6 +98,24 @@ export default function ChatPage() {
     }
   };
 
+  const leave = async () => {
+    if (!selected) return;
+    const latestMessage = visibleMessages.at(-1);
+    setChatError("");
+    try {
+      await leaveConversation(selected.id);
+      if (latestMessage?.sender === "usuario") {
+        const result = await requestAi<{ reply: string }>({
+          action: "chat",
+          message: latestMessage.text,
+        });
+        await sendMessage(selected.id, "ia", result.reply);
+      }
+    } catch (cause) {
+      setChatError(cause instanceof Error ? cause.message : "No se pudo devolver el chat a la IA.");
+    }
+  };
+
   const close = async () => {
     if (!selected) return;
     setChatError("");
@@ -155,6 +174,7 @@ export default function ChatPage() {
               </footer>
               {role === "agente" && <div className="chat-actions">
                 {!selected.agentJoined && selected.status === "activa" && <button onClick={() => void join()}>Unirme a la conversación</button>}
+                {selected.agentJoined && selected.status === "activa" && <button onClick={() => void leave()}>Devolver a la IA</button>}
                 {selected.status === "activa" && <button onClick={() => void close()}>Cerrar conversación</button>}
               </div>}
             </>

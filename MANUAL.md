@@ -33,7 +33,8 @@ En la creación, analiza la descripción del problema. En el detalle, escribe un
 2. Gemini responde automáticamente mientras no se haya unido un agente.
 3. El agente abre la conversación desde su bandeja y pulsa **Unirme a la conversación**.
 4. Gemini genera sugerencias privadas para el agente; puede insertarlas en el mensaje y revisarlas antes de enviar.
-5. El agente cierra la conversación al terminar. El historial permanece guardado en Supabase.
+5. Si el agente deja la atención, pulsa **Devolver a la IA**. Gemini retoma las respuestas automáticas y responde de inmediato si quedó un mensaje del solicitante pendiente.
+6. El agente cierra la conversación al terminar. El historial permanece guardado en Supabase.
 
 ## Preguntas frecuentes
 
