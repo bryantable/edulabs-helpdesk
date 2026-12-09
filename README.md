@@ -21,6 +21,7 @@ Help Desk para Edu Labs con autenticación por Supabase, tickets con trazabilida
 1. En Supabase, abre **SQL Editor** y ejecuta en orden:
    - `supabase/migrations/001_helpdesk.sql`
    - `supabase/migrations/002_auth_and_realtime.sql`
+   No se requiere una migración adicional para restablecer contraseñas.
 2. En **Project Settings → API**, copia el Project URL y la clave pública (`publishable` o `anon`). Nunca uses `service_role` en el navegador.
 3. En Google AI Studio crea una clave de Gemini.
 4. Agrega estas variables a `.env.local` en la raíz del proyecto. Si ya existe, conserva su contenido y añade las variables que falten:
@@ -54,6 +55,8 @@ Help Desk para Edu Labs con autenticación por Supabase, tickets con trazabilida
    ```
 
 El rol no se puede escoger desde el formulario de registro.
+
+Para recuperar el acceso, pulsa **¿Olvidaste tu contraseña?**, solicita el enlace por correo y abre el enlace desde el mismo dispositivo. Supabase debe permitir la URL de redirección `/reset-password` en **Authentication → URL Configuration**.
 
 ## Uso
 

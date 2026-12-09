@@ -9,13 +9,13 @@ export default function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const { session, profile, loading, configurationError } = useAuth();
-  const isLoginPage = pathname === "/login";
+  const isPublicPage = pathname === "/login" || pathname === "/reset-password";
 
   useEffect(() => {
-    if (!isLoginPage && !loading && !session) router.replace("/login");
-  }, [isLoginPage, loading, router, session]);
+    if (!isPublicPage && !loading && !session) router.replace("/login");
+  }, [isPublicPage, loading, router, session]);
 
-  if (isLoginPage) return children;
+  if (isPublicPage) return children;
   if (configurationError) {
     return (
       <main className="auth-message">

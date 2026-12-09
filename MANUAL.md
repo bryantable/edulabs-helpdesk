@@ -9,6 +9,7 @@ El sistema organiza solicitudes de soporte y facilita el trabajo de solicitantes
 1. Abre la dirección de la aplicación.
 2. Crea una cuenta con tu nombre, correo y contraseña, o inicia sesión.
 3. Las cuentas nuevas tienen rol **Solicitante**. El administrador debe habilitar el rol **Agente** desde Supabase.
+4. Si olvidaste la contraseña, pulsa **¿Olvidaste tu contraseña?**, escribe tu correo y solicita el enlace. Abre el correo y sigue el enlace para elegir una contraseña nueva. El proceso funciona igual para ambos roles.
 
 ## 3. Crear y consultar tickets
 

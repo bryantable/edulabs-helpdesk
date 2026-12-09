@@ -19,6 +19,8 @@ type AuthContextValue = {
   configurationError: string | null;
   signIn: (email: string, password: string) => Promise<void>;
   signUp: (name: string, email: string, password: string) => Promise<string>;
+  requestPasswordReset: (email: string) => Promise<void>;
+  updatePassword: (password: string) => Promise<void>;
   signOut: () => Promise<void>;
 };
 
@@ -95,6 +97,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       : "Cuenta creada. Confirma tu correo para iniciar sesión.";
   }, [client, configurationError]);
 
+  const requestPasswordReset = useCallback(async (email: string) => {
+    if (!client) throw new Error(configurationError ?? "Supabase no está configurado.");
+    const { error } = await client.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/reset-password`,
+    });
+    if (error) throw new Error(error.message);
+  }, [client, configurationError]);
+
+  const updatePassword = useCallback(async (password: string) => {
+    if (!client) throw new Error(configurationError ?? "Supabase no está configurado.");
+    const { error } = await client.auth.updateUser({ password });
+    if (error) throw new Error(error.message);
+  }, [client, configurationError]);
+
   const signOut = useCallback(async () => {
     if (!client) return;
     const { error } = await client.auth.signOut();
@@ -110,6 +126,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         configurationError,
         signIn,
         signUp,
+        requestPasswordReset,
+        updatePassword,
         signOut,
       }}
     >
